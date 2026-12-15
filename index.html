@@ -51,17 +51,6 @@
           <img id="logoImg" src="https://cdn.jsdelivr.net/gh/brownchunkie/brownchunkie/media/logo-png.png" alt="Brown Chunkie Entertainment" decoding="async" fetchpriority="high" draggable="false">
         </figure>
       </div>
-
-      <div class="submit-wrap">
-        <button type="button" class="submit-btn" id="openSubmitBtn" aria-haspopup="dialog" aria-controls="submitModal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 18V5l12-2v13"/>
-            <circle cx="6" cy="18" r="3"/>
-            <circle cx="18" cy="16" r="3"/>
-          </svg>
-          <span>Submit Your Music</span>
-        </button>
-      </div>
     </section>
 
     <section class="page2" aria-label="Giới thiệu, Lĩnh vực hoạt động và Định hướng phát triển">
@@ -152,26 +141,5 @@
       <footer class="site-copy">Copyright &copy; 2026 BROWN CHUNKIE ENTERTAINMENT</footer>
     </section>
   </main>
-
-  <div class="modal-overlay" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
-    <div class="modal-box">
-      <div class="modal-header">
-        <span class="modal-title" id="submitModalTitle">Submit Your Music</span>
-        <button type="button" class="modal-close" id="closeSubmitBtn" aria-label="Đóng">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="modal-loader" id="modalLoader">
-          <div class="spinner"></div>
-          <span>Đang tải biểu mẫu...</span>
-        </div>
-        <iframe
-          id="submitFrame"
-          class="modal-frame"
-          title="Submit Your Music - Brown Chunkie Entertainment"
-          allow="clipboard-write"
-        ></iframe>
-      </div>
-    </div>
-  </div>
 </body>
 </html>
