@@ -43,8 +43,6 @@
     }
   ];
 
-  const REVEAL_DONE_MS = 1800;
-  const HERO_FALLBACK_MS = 2500;
   const PALETTE_SIZE = 64;
 
   const storage = {
@@ -183,31 +181,14 @@
     }
   };
 
-  const Hero = {
-    ready(figure, image) {
-      const show = () => figure.classList.add('ready');
-      const timer = w.setTimeout(show, HERO_FALLBACK_MS);
-      const done = () => {
-        w.clearTimeout(timer);
-        w.requestAnimationFrame(() => w.requestAnimationFrame(show));
-      };
-      const decoded = typeof image.decode === 'function' ? image.decode() : Promise.resolve();
-      decoded.then(done, done);
-    }
-  };
-
   class Reveal {
     constructor(selector) {
       this.items = Array.from(d.querySelectorAll(selector));
     }
 
     start() {
-      this.items.forEach((item) => {
-        item.querySelectorAll('.card').forEach((card, i) => card.style.setProperty('--i', i));
-      });
-
       if (!('IntersectionObserver' in w)) {
-        this.items.forEach((item) => this.show(item));
+        this.items.forEach((item) => item.classList.add('show'));
         return this;
       }
 
@@ -215,20 +196,15 @@
         (entries) => {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
+            entry.target.classList.add('show');
             observer.unobserve(entry.target);
-            this.show(entry.target);
           });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -4% 0px' }
+        { threshold: 0.12 }
       );
 
       this.items.forEach((item) => observer.observe(item));
       return this;
-    }
-
-    show(item) {
-      item.classList.add('show');
-      w.setTimeout(() => item.classList.add('done'), REVEAL_DONE_MS);
     }
   }
 
@@ -301,7 +277,6 @@
 
   BC.Waves = Waves;
   BC.Palette = Palette;
-  BC.Hero = Hero;
   BC.Reveal = Reveal;
   BC.Modal = Modal;
 })(window, document);
