@@ -208,75 +208,7 @@
     }
   }
 
-  class Modal {
-    constructor(options) {
-      this.root = options.root;
-      this.frame = options.frame;
-      this.loader = options.loader;
-      this.closeButton = options.closeButton;
-      this.page = options.page;
-      this.url = options.url;
-      this.onToggle = options.onToggle || function () {};
-      this.requested = false;
-      this.ready = false;
-      this.isOpen = false;
-      this.opener = null;
-
-      this.frame.addEventListener('load', () => {
-        if (!this.frame.getAttribute('src')) return;
-        this.ready = true;
-        this.loader.classList.add('hidden');
-      });
-    }
-
-    preload() {
-      if (this.requested) return;
-      this.requested = true;
-      this.frame.src = this.url;
-    }
-
-    lock() {
-      const root = d.documentElement;
-      const gap = Math.max(0, w.innerWidth - root.clientWidth);
-      root.style.setProperty('--sbw', `${gap}px`);
-      root.classList.add('is-locked');
-    }
-
-    unlock() {
-      const root = d.documentElement;
-      root.classList.remove('is-locked');
-      root.style.removeProperty('--sbw');
-    }
-
-    open(opener) {
-      if (this.isOpen) return;
-      this.opener = opener || d.activeElement;
-      this.preload();
-      this.loader.classList.toggle('hidden', this.ready);
-      this.lock();
-      this.page.toggleAttribute('inert', true);
-      this.root.classList.add('open');
-      this.isOpen = true;
-      this.onToggle(true);
-      w.requestAnimationFrame(() => this.closeButton.focus({ preventScroll: true }));
-    }
-
-    close() {
-      if (!this.isOpen) return;
-      this.root.classList.remove('open');
-      this.page.toggleAttribute('inert', false);
-      this.unlock();
-      this.isOpen = false;
-      this.onToggle(false);
-      if (this.opener && typeof this.opener.focus === 'function') {
-        this.opener.focus({ preventScroll: true });
-      }
-      this.opener = null;
-    }
-  }
-
   BC.Waves = Waves;
   BC.Palette = Palette;
   BC.Reveal = Reveal;
-  BC.Modal = Modal;
 })(window, document);
