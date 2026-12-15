@@ -14,7 +14,6 @@
 
     const waves = new BC.Waves(d.getElementById('waves'), hero).mount().watch();
 
-    BC.Hero.ready(logo.closest('figure'), logo);
     BC.Palette.fromSource(logo.currentSrc || logo.src);
     new BC.Reveal('.reveal').start();
 
