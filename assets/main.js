@@ -4,13 +4,18 @@
   const BC = w.BC;
 
   const boot = () => {
-    const hero = d.querySelector('.page1');
-    const logo = d.getElementById('logoImg');
+    const hero = d.getElementById('home');
 
-    new BC.Waves(d.getElementById('waves'), hero).mount().watch();
+    new BC.Logo(d.getElementById('logoImg')).start();
+    new BC.Equalizer(d.getElementById('eq')).mount();
+    new BC.Notes(d.getElementById('notes'), 14).mount();
+    new BC.Parallax(hero).start();
+    new BC.Marquee('.marquee-inner').start();
+    new BC.Pause('.hero, .bands, .vision, .contact').start();
 
-    BC.Palette.fromSource(logo.currentSrc || logo.src);
-    new BC.Reveal('.reveal').start();
+    new BC.Reveal('.rv, .draw').start();
+    new BC.Counter('[data-count]').start();
+    new BC.Spotlight('.pillar, .service-card').start();
 
     BC.Navigation.init();
   };
