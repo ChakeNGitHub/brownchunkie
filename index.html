@@ -8,10 +8,13 @@
   <meta name="keywords" content="Brown Chunkie Entertainment, Brown Chunkie Records, Music Label, Distribution, Vietnam">
   <meta name="author" content="Brown Chunkie Entertainment">
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f0805">
   <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/brownchunkie/brownchunkie/media/logo-png.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/brownchunkie/brownchunkie/media/logo-png.png" fetchpriority="high">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap">
   <meta property="og:title" content="Brown Chunkie Entertainment">
   <meta property="og:description" content="Brown Chunkie Entertainment - Official Website">
   <meta property="og:image" content="https://cdn.jsdelivr.net/gh/brownchunkie/brownchunkie/media/logo-png.png">
@@ -21,9 +24,14 @@
   <link rel="stylesheet" href="assets/responsive.css">
   <noscript>
     <style>
-      .reveal {
+      .rv,
+      .hero-logo,
+      .hero-kicker,
+      .hero-sub,
+      .hero-actions {
         opacity: 1 !important;
         transform: none !important;
+        animation: none !important;
       }
     </style>
   </noscript>
@@ -32,113 +40,350 @@
   <script src="assets/main.js" defer></script>
 </head>
 <body>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="Brown Chunkie Entertainment">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <strong>BROWN CHUNKIE</strong>
+          <small>ENTERTAINMENT</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Điều hướng chính">
+        <a class="nav-link" href="#about" data-section="about">Giới thiệu</a>
+        <a class="nav-link" href="#services" data-section="services">Lĩnh vực</a>
+        <a class="nav-link" href="#process" data-section="process">Quy trình</a>
+        <a class="nav-link" href="#vision" data-section="vision">Định hướng</a>
+        <a class="nav-link" href="#contact" data-section="contact">Liên hệ</a>
+        <a class="nav-cta" href="mailto:streamon@brownchunkie.asia">Hợp tác</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
   <main id="top">
-    <section class="page1" aria-label="Trang chủ">
-      <svg id="waves" class="waves" viewBox="0 24 150 28" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <path id="w" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/>
-        </defs>
-        <g>
-          <use href="#w" x="48" y="0"/>
-          <use href="#w" x="48" y="3"/>
-          <use href="#w" x="48" y="5"/>
-          <use href="#w" x="48" y="7"/>
-        </g>
-      </svg>
+    <section class="hero" id="home" aria-label="Trang chủ">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="blob blob-gold"></span>
+        <span class="blob blob-orange"></span>
+        <span class="blob blob-pink"></span>
+        <span class="ring ring-1"></span>
+        <span class="ring ring-2"></span>
+        <span class="ring ring-3"></span>
+        <div class="notes" id="notes"></div>
+      </div>
 
-      <div class="hero">
-        <figure>
-          <img id="logoImg" src="https://cdn.jsdelivr.net/gh/brownchunkie/brownchunkie/media/logo-png.png" alt="Brown Chunkie Entertainment" decoding="async" fetchpriority="high" draggable="false">
-        </figure>
+      <div class="hero-content">
+        <h1 class="sr-only">Brown Chunkie Entertainment</h1>
+
+        <div class="hero-stage">
+          <span class="hero-spot" aria-hidden="true"></span>
+          <div class="hero-logo-wrap">
+            <img class="hero-logo" id="logoImg" src="https://cdn.jsdelivr.net/gh/brownchunkie/brownchunkie/media/logo-png.png" alt="Brown Chunkie Entertainment" decoding="async" fetchpriority="high" draggable="false">
+          </div>
+        </div>
+
+        <p class="hero-kicker">Entertainment <i></i> Music <i></i> Artists</p>
+        <p class="hero-sub">Đồng hành cùng nghệ sĩ, kiến tạo giá trị âm nhạc</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#about">
+            <span>Khám phá</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#contact">Liên hệ hợp tác</a>
+        </div>
+      </div>
+
+      <div class="eq" id="eq" aria-hidden="true"></div>
+    </section>
+
+    <section class="section about" id="about" aria-label="Giới thiệu công ty">
+      <div class="wrap">
+        <div class="about-grid">
+          <div class="about-head">
+            <span class="eyebrow rv">Về chúng tôi</span>
+            <h2 class="title">
+              <span class="line rv">Nơi âm nhạc được kiến tạo,</span>
+              <span class="line rv grad">nghệ sĩ được tỏa sáng.</span>
+            </h2>
+          </div>
+
+          <div class="about-body">
+            <p class="lead rv">Brown Chunkie Entertainment là đơn vị hoạt động trong lĩnh vực giải trí và âm nhạc, tập trung vào việc phát triển nghệ sĩ, sản xuất âm nhạc và phát hành các sản phẩm âm nhạc trên thị trường trong nước và quốc tế.</p>
+            <p class="body-text rv">Chúng tôi hướng đến việc xây dựng môi trường sáng tạo chuyên nghiệp, đồng hành cùng nghệ sĩ trong quá trình phát triển sự nghiệp và tạo nên những giá trị âm nhạc bền vững. Từ ý tưởng đầu tiên trong phòng thu đến khi tác phẩm xuất hiện trên các nền tảng nghe nhạc, mỗi bước đều được thực hiện cùng nghệ sĩ, theo đúng định hướng nghệ thuật của từng dự án.</p>
+          </div>
+        </div>
+
+        <div class="pillars">
+          <div class="rv">
+            <article class="pillar">
+              <span class="pillar-no">01</span>
+              <h3 class="pillar-title">Sứ mệnh</h3>
+              <p class="pillar-text">Xây dựng môi trường sáng tạo chuyên nghiệp để mỗi nghệ sĩ phát triển bản sắc riêng và theo đuổi sự nghiệp lâu dài.</p>
+            </article>
+          </div>
+          <div class="rv">
+            <article class="pillar">
+              <span class="pillar-no">02</span>
+              <h3 class="pillar-title">Tầm nhìn</h3>
+              <p class="pillar-text">Góp phần vào sự phát triển của ngành công nghiệp âm nhạc, mở rộng cơ hội hợp tác trong nước và quốc tế.</p>
+            </article>
+          </div>
+          <div class="rv">
+            <article class="pillar">
+              <span class="pillar-no">03</span>
+              <h3 class="pillar-title">Giá trị cốt lõi</h3>
+              <p class="pillar-text">Nghệ sĩ là trung tâm. Chất lượng trong từng sản phẩm. Phát triển bền vững cùng nhau.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat rv">
+            <strong class="stat-num"><span data-count="150" data-suffix="+">150+</span></strong>
+            <span class="stat-label">Nền tảng kỹ thuật số được hỗ trợ phân phối</span>
+          </div>
+          <div class="stat rv">
+            <strong class="stat-num"><span data-count="3" data-pad="2">03</span></strong>
+            <span class="stat-label">Lĩnh vực hoạt động cốt lõi</span>
+          </div>
+          <div class="stat rv">
+            <strong class="stat-num"><span data-count="2" data-pad="2">02</span></strong>
+            <span class="stat-label">Thị trường hoạt động: trong nước và quốc tế</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="page2" aria-label="Giới thiệu, Lĩnh vực hoạt động và Định hướng phát triển">
-      <div class="container">
-        <div class="text-sec reveal">
-          <div class="sec-head">
-            <h2 class="sec-title">VỀ CHÚNG TÔI</h2>
-            <p class="sec-sub">Đồng hành cùng nghệ sĩ, kiến tạo giá trị âm nhạc</p>
-          </div>
-          <p class="lead-text">Brown Chunkie Entertainment là đơn vị hoạt động trong lĩnh vực giải trí và âm nhạc, tập trung vào việc phát triển nghệ sĩ, sản xuất âm nhạc và phát hành các sản phẩm âm nhạc trên thị trường trong nước và quốc tế. Chúng tôi hướng đến việc xây dựng môi trường sáng tạo chuyên nghiệp, đồng hành cùng nghệ sĩ trong quá trình phát triển sự nghiệp và tạo nên những giá trị âm nhạc bền vững.</p>
-        </div>
-
-        <div class="sec-gap reveal">
-          <div class="sec-head">
-            <h2 class="sec-title">LĨNH VỰC HOẠT ĐỘNG</h2>
-            <p class="sec-sub">Những dịch vụ và hoạt động cốt lõi</p>
-          </div>
-
-          <div class="services">
-            <article class="card">
-              <span class="card-num">1/</span>
-              <h3 class="card-title">Quản lý nghệ sĩ</h3>
-              <p class="card-desc">Định hướng và phát triển sự nghiệp nghệ sĩ thông qua chiến lược xây dựng hình ảnh, quản lý hoạt động âm nhạc, phát triển thương hiệu cá nhân và kết nối các cơ hội hợp tác trong ngành giải trí.</p>
-            </article>
-
-            <article class="card">
-              <span class="card-num">2/</span>
-              <h3 class="card-title">Phát hành âm nhạc</h3>
-              <p class="card-desc">Hỗ trợ phân phối và phát hành sản phẩm âm nhạc đến hơn 150 nền tảng kỹ thuật số trong nước và quốc tế, bao gồm các dịch vụ nghe nhạc trực tuyến và nền tảng nội dung số phổ biến. Đồng hành cùng nghệ sĩ trong quá trình đưa tác phẩm tiếp cận khán giả toàn cầu, đồng thời hỗ trợ quản lý, phân phối và khai thác giá trị thương mại từ các sản phẩm âm nhạc.</p>
-            </article>
-
-            <article class="card">
-              <span class="card-num">3/</span>
-              <h3 class="card-title">Sản xuất âm nhạc</h3>
-              <p class="card-desc">Cung cấp dịch vụ sáng tạo và sản xuất âm nhạc, bao gồm phát triển ý tưởng, sáng tác, hòa âm phối khí, thu âm, chỉnh sửa giọng hát và hoàn thiện sản phẩm âm thanh theo định hướng nghệ thuật của từng dự án.</p>
-            </article>
+    <div class="bands" aria-hidden="true">
+      <div class="marquee band-a">
+        <div class="marquee-inner">
+          <div class="marquee-track">
+            <span>Quản lý nghệ sĩ</span><b>✦</b><span>Phát hành âm nhạc</span><b>✦</b><span>Sản xuất âm nhạc</span><b>✦</b><span>Entertainment</span><b>✦</b>
           </div>
         </div>
-
-        <div class="text-sec sec-gap reveal">
-          <div class="sec-head">
-            <h2 class="sec-title">ĐỊNH HƯỚNG PHÁT TRIỂN</h2>
-            <p class="sec-sub">Xây dựng giá trị từ sự sáng tạo</p>
+      </div>
+      <div class="marquee band-b reverse">
+        <div class="marquee-inner">
+          <div class="marquee-track">
+            <span>Artist Management</span><b>✦</b><span>Music Distribution</span><b>✦</b><span>Music Production</span><b>✦</b><span>Brown Chunkie</span><b>✦</b>
           </div>
-          <p class="lead-text">Chúng tôi tin rằng mỗi nghệ sĩ đều có bản sắc và câu chuyện âm nhạc riêng. Brown Chunkie Entertainment không chỉ hướng đến việc phát triển các sản phẩm âm nhạc chất lượng mà còn chú trọng xây dựng nền tảng phát triển lâu dài cho nghệ sĩ, mở rộng cơ hội hợp tác và đóng góp vào sự phát triển của ngành công nghiệp âm nhạc.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="section services" id="services" aria-label="Lĩnh vực hoạt động">
+      <div class="wrap">
+        <header class="section-head">
+          <span class="eyebrow rv">Lĩnh vực hoạt động</span>
+          <h2 class="title">
+            <span class="line rv">Ba trụ cột</span>
+            <span class="line rv grad">cho một sự nghiệp âm nhạc.</span>
+          </h2>
+          <p class="section-sub rv">Những dịch vụ và hoạt động cốt lõi của Brown Chunkie Entertainment, đồng hành cùng nghệ sĩ từ ý tưởng đến khán giả.</p>
+        </header>
+
+        <div class="service-grid">
+          <div class="rv">
+            <article class="service-card">
+              <div class="service-top">
+                <span class="service-no">01</span>
+                <span class="service-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.6a3.2 3.2 0 0 1 0 6.1"/><path d="M18 14.3c2 .8 3.4 2.8 3.4 5.2"/></svg>
+                </span>
+              </div>
+              <h3 class="service-title">Quản lý nghệ sĩ</h3>
+              <p class="service-desc">Định hướng và phát triển sự nghiệp nghệ sĩ thông qua chiến lược xây dựng hình ảnh, quản lý hoạt động âm nhạc, phát triển thương hiệu cá nhân và kết nối các cơ hội hợp tác trong ngành giải trí.</p>
+              <ul class="service-list">
+                <li>Chiến lược xây dựng hình ảnh</li>
+                <li>Quản lý hoạt động âm nhạc</li>
+                <li>Phát triển thương hiệu cá nhân</li>
+                <li>Kết nối cơ hội hợp tác</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="rv">
+            <article class="service-card">
+              <div class="service-top">
+                <span class="service-no">02</span>
+                <span class="service-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"/></svg>
+                </span>
+              </div>
+              <h3 class="service-title">Phát hành âm nhạc</h3>
+              <p class="service-desc">Hỗ trợ phân phối và phát hành sản phẩm âm nhạc đến hơn 150 nền tảng kỹ thuật số trong nước và quốc tế, bao gồm các dịch vụ nghe nhạc trực tuyến và nền tảng nội dung số phổ biến.</p>
+              <ul class="service-list">
+                <li>Phân phối đến hơn 150 nền tảng số</li>
+                <li>Đưa tác phẩm đến khán giả toàn cầu</li>
+                <li>Quản lý và phân phối sản phẩm</li>
+                <li>Khai thác giá trị thương mại</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="rv">
+            <article class="service-card">
+              <div class="service-top">
+                <span class="service-no">03</span>
+                <span class="service-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/><path d="M8.5 21.5h7"/></svg>
+                </span>
+              </div>
+              <h3 class="service-title">Sản xuất âm nhạc</h3>
+              <p class="service-desc">Cung cấp dịch vụ sáng tạo và sản xuất âm nhạc theo định hướng nghệ thuật của từng dự án, từ phát triển ý tưởng đến hoàn thiện sản phẩm âm thanh.</p>
+              <ul class="service-list">
+                <li>Phát triển ý tưởng và sáng tác</li>
+                <li>Hòa âm phối khí</li>
+                <li>Thu âm và chỉnh sửa giọng hát</li>
+                <li>Hoàn thiện sản phẩm âm thanh</li>
+              </ul>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="page3" aria-label="Kết nối và Mạng xã hội">
-      <div class="container text-sec reveal">
-        <div class="sec-head">
-          <h2 class="sec-title">KẾT NỐI VỚI CHÚNG TÔI</h2>
-          <p class="sec-sub">Theo dõi các kênh chính thức của Brown Chunkie Entertainment</p>
-        </div>
+    <section class="section process" id="process" aria-label="Quy trình đồng hành">
+      <div class="wrap">
+        <header class="section-head">
+          <span class="eyebrow rv">Cách chúng tôi làm việc</span>
+          <h2 class="title">
+            <span class="line rv">Từ ý tưởng</span>
+            <span class="line rv grad">đến khán giả toàn cầu.</span>
+          </h2>
+        </header>
 
-        <div class="socials">
-          <a class="social-link" href="https://www.facebook.com/Brown.Chunkie" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+        <ol class="steps draw">
+          <li class="step rv">
+            <span class="step-no">01</span>
+            <h3 class="step-title">Định hướng</h3>
+            <p class="step-text">Lắng nghe nghệ sĩ, xác định bản sắc âm nhạc, hình ảnh và mục tiêu phát triển cho từng dự án.</p>
+          </li>
+          <li class="step rv">
+            <span class="step-no">02</span>
+            <h3 class="step-title">Sáng tạo và sản xuất</h3>
+            <p class="step-text">Phát triển ý tưởng, sáng tác, hòa âm phối khí, thu âm và hoàn thiện sản phẩm âm thanh.</p>
+          </li>
+          <li class="step rv">
+            <span class="step-no">03</span>
+            <h3 class="step-title">Phát hành</h3>
+            <p class="step-text">Phân phối tác phẩm đến hơn 150 nền tảng kỹ thuật số trong nước và quốc tế.</p>
+          </li>
+          <li class="step rv">
+            <span class="step-no">04</span>
+            <h3 class="step-title">Phát triển</h3>
+            <p class="step-text">Quản lý hoạt động, xây dựng thương hiệu cá nhân và mở rộng cơ hội hợp tác lâu dài.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section vision" id="vision" aria-label="Định hướng phát triển">
+      <div class="vision-bg" aria-hidden="true">
+        <span class="vring vring-1"></span>
+        <span class="vring vring-2"></span>
+      </div>
+
+      <div class="wrap">
+        <span class="eyebrow rv">Định hướng phát triển</span>
+        <blockquote class="quote">
+          <p>
+            <span class="line rv">Mỗi nghệ sĩ đều có bản sắc</span>
+            <span class="line rv grad">và câu chuyện âm nhạc riêng.</span>
+          </p>
+        </blockquote>
+        <p class="vision-text rv">Brown Chunkie Entertainment không chỉ hướng đến việc phát triển các sản phẩm âm nhạc chất lượng mà còn chú trọng xây dựng nền tảng phát triển lâu dài cho nghệ sĩ, mở rộng cơ hội hợp tác và đóng góp vào sự phát triển của ngành công nghiệp âm nhạc.</p>
+
+        <div class="vision-grid">
+          <div class="commit rv">
+            <span class="commit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>
+            </span>
+            <div>
+              <h3 class="commit-title">Sản phẩm chất lượng</h3>
+              <p class="commit-text">Mỗi tác phẩm được đầu tư theo định hướng nghệ thuật riêng của dự án.</p>
+            </div>
+          </div>
+          <div class="commit rv">
+            <span class="commit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+            </span>
+            <div>
+              <h3 class="commit-title">Nền tảng dài hạn</h3>
+              <p class="commit-text">Xây dựng nền tảng để nghệ sĩ phát triển sự nghiệp bền vững theo thời gian.</p>
+            </div>
+          </div>
+          <div class="commit rv">
+            <span class="commit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+            </span>
+            <div>
+              <h3 class="commit-title">Hợp tác rộng mở</h3>
+              <p class="commit-text">Kết nối nghệ sĩ với các cơ hội hợp tác trong nước và quốc tế.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-label="Kết nối và Mạng xã hội">
+      <div class="contact-glow" aria-hidden="true"></div>
+
+      <div class="wrap contact-wrap">
+        <span class="eyebrow rv">Kết nối với chúng tôi</span>
+        <h2 class="title big">
+          <span class="line rv">Cùng tạo nên</span>
+          <span class="line rv grad">âm nhạc của bạn.</span>
+        </h2>
+        <p class="section-sub rv">Theo dõi các kênh chính thức của Brown Chunkie Entertainment hoặc liên hệ trực tiếp để hợp tác.</p>
+
+        <a class="mail-link rv" href="mailto:streamon@brownchunkie.asia">
+          <span>streamon@brownchunkie.asia</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+
+        <div class="socials rv">
+          <a class="social" href="https://www.facebook.com/Brown.Chunkie" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M13.5 21v-7.6h2.55l.38-2.96H13.5V8.55c0-.86.24-1.44 1.47-1.44h1.57V4.46c-.27-.04-1.2-.12-2.29-.12-2.27 0-3.82 1.38-3.82 3.92v2.18H7.88v2.96h2.55V21h3.07z"/>
             </svg>
           </a>
-
-          <a class="social-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+          <a class="social" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="5"/>
               <circle cx="12" cy="12" r="4"/>
               <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
             </svg>
           </a>
-
-          <a class="social-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+          <a class="social" href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33zM9.75 15.02V8.48l5.75 3.27-5.75 3.27z"/>
             </svg>
           </a>
-
-          <a class="social-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+          <a class="social" href="#" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.73a8.18 8.18 0 0 0 4.77 1.52V6.8a4.84 4.84 0 0 1-1-.11z"/>
             </svg>
           </a>
         </div>
-
-        <a class="contact-mail" href="mailto:streamon@brownchunkie.asia">streamon@brownchunkie.asia</a>
       </div>
 
-      <footer class="site-copy">Copyright &copy; 2026 BROWN CHUNKIE ENTERTAINMENT</footer>
+      <footer class="footer">
+        <span>Copyright &copy; 2026 BROWN CHUNKIE ENTERTAINMENT</span>
+        <a class="to-top" href="#home">
+          <span>Lên đầu trang</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>
+        </a>
+      </footer>
     </section>
   </main>
 </body>
