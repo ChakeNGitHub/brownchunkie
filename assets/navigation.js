@@ -3,64 +3,13 @@
 
   const BC = (w.BC = w.BC || {});
 
-  const STATE_KEY = 'bcModal';
   const BLOCKED_KEYS = ['u', 's', 'c', 'i', 'j'];
 
-  const hasModalState = () => Boolean(w.history.state && w.history.state[STATE_KEY]);
-
   const Navigation = {
-    init(options) {
-      this.modal = options.modal;
-      this.openButton = options.openButton;
-      this.closeButton = options.closeButton;
-
-      if (hasModalState()) w.history.replaceState(null, '', w.location.href);
-
-      this.bindModal();
+    init() {
       this.bindLinks();
       this.guard();
       return this;
-    },
-
-    openModal(opener) {
-      this.modal.open(opener);
-      if (!hasModalState()) w.history.pushState({ [STATE_KEY]: true }, '', w.location.href);
-    },
-
-    closeModal() {
-      if (!this.modal.isOpen) return;
-      const pushed = hasModalState();
-      this.modal.close();
-      if (pushed) w.history.back();
-    },
-
-    bindModal() {
-      const warm = () => this.modal.preload();
-      ['pointerenter', 'touchstart', 'focus'].forEach((type) => {
-        this.openButton.addEventListener(type, warm, { once: true, passive: true });
-      });
-
-      this.openButton.addEventListener('click', () => this.openModal(this.openButton));
-      this.closeButton.addEventListener('click', () => this.closeModal());
-
-      let pressed = null;
-      this.modal.root.addEventListener('pointerdown', (event) => {
-        pressed = event.target;
-      });
-      this.modal.root.addEventListener('click', (event) => {
-        if (event.target === this.modal.root && pressed === this.modal.root) this.closeModal();
-        pressed = null;
-      });
-
-      d.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && this.modal.isOpen) this.closeModal();
-      });
-
-      w.addEventListener('popstate', () => {
-        const wanted = hasModalState();
-        if (wanted && !this.modal.isOpen) this.modal.open(this.openButton);
-        else if (!wanted && this.modal.isOpen) this.modal.close();
-      });
     },
 
     bindLinks() {
